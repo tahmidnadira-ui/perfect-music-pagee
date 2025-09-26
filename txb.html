@@ -1,0 +1,131 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perfect - Romantic Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, pink, red, orange);
+      font-family: 'Dancing Script', cursive;
+      color: white;
+      text-align: center;
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    #lyrics {
+      position: absolute;
+      bottom: 80px;
+      width: 100%;
+      font-size: 1.8em;
+      padding: 0 20px;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    }
+
+    .petal {
+      position: absolute;
+      top: -50px;
+      font-size: 24px;
+      animation: fall linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Audio -->
+  <audio id="audio" autoplay>
+    <source src="https://drive.google.com/uc?export=download&id=1m0ZbVMC_gmxhSVlkwSiezDYplBQBAVg6" type="audio/mp3">
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- Lyrics -->
+  <div id="lyrics">Loading lyrics...</div>
+
+  <script>
+    // 🏵 Petal Animation
+    function createPetal() {
+      const petal = document.createElement("div");
+      petal.classList.add("petal");
+      petal.textContent = "🏵";
+      petal.style.left = Math.random() * 100 + "vw";
+      petal.style.animationDuration = (4 + Math.random() * 4) + "s";
+      document.body.appendChild(petal);
+
+      setTimeout(() => petal.remove(), 8000);
+    }
+    setInterval(createPetal, 300);
+
+    // 🎵 Lyrics Sync (timestamps in seconds)
+    const lyrics = [
+      { time: 0, text: "I found a love for me" },
+      { time: 5, text: "Oh, darling, just dive right in and follow my lead" },
+      { time: 11, text: "Well, I found a girl, beautiful and sweet" },
+      { time: 17, text: "Oh, I never knew you were the someone waitin' for me" },
+      { time: 24, text: "'Cause we were just kids when we fell in love" },
+      { time: 30, text: "I will not give you up this time" },
+      { time: 36, text: "Oh, darling, just kiss me slow..." },
+      { time: 42, text: "And in your eyes, you're holding mine" },
+      { time: 47, text: "Baby, I'm dancin' in the dark with you between my arms" },
+      { time: 55, text: "Barefoot on the grass, while listenin' to our favourite song" },
+      { time: 63, text: "When you said you looked a mess..." },
+      { time: 70, text: "\"Darling, you look perfect tonight\"" },
+      { time: 75, text: "Well, I found a woman, stronger than anyone I know" },
+      { time: 83, text: "She shares my dreams, I hope that someday, I'll share her home" },
+      { time: 91, text: "I found a love to carry more than just my secrets" },
+      { time: 97, text: "To carry love, to carry children of our own" },
+      { time: 104, text: "We are still kids, but we're so in love..." },
+      { time: 111, text: "I know we'll be alright this time" },
+      { time: 117, text: "Darling, just hold my hand, be my girl, I'll be your man" },
+      { time: 124, text: "I see my future in your eyes" },
+      { time: 128, text: "Baby, I'm dancin' in the dark with you between my arms" },
+      { time: 136, text: "Barefoot on the grass while listenin' to our favourite song" },
+      { time: 144, text: "When I saw you in that dress, lookin' so beautiful" },
+      { time: 151, text: "I don't deserve this, darling, you look perfect tonight" },
+      { time: 160, text: "No, no, no... Mm, oh..." },
+      { time: 170, text: "Baby, I'm dancin' in the dark with you between my arms" },
+      { time: 179, text: "Barefoot on the grass, oh, listenin' to our favourite song" },
+      { time: 187, text: "I have faith in what I see..." },
+      { time: 194, text: "Now I know I have met an angel in person" },
+      { time: 200, text: "And she looks perfect..." },
+      { time: 206, text: "Though I don't deserve this, you look perfect tonight 💖" },
+    ];
+
+    const audio = document.getElementById("audio");
+    const lyricsDiv = document.getElementById("lyrics");
+
+    audio.addEventListener("timeupdate", () => {
+      const currentTime = audio.currentTime;
+      let currentLyric = "";
+
+      for (let i = 0; i < lyrics.length; i++) {
+        if (currentTime >= lyrics[i].time) {
+          currentLyric = lyrics[i].text;
+        }
+      }
+
+      lyricsDiv.textContent = currentLyric;
+    });
+  </script>
+</body>
+</html>
+
+
+
